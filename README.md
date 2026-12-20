@@ -1,101 +1,56 @@
-# ✍️ Handwritten Character Recognition Using CNN
+# InkVision AI · Handwritten Digit Recognition
 
-## CodeAlpha Machine Learning Internship Project
+**Ganesh Yadav — CodeAlpha Machine Learning Internship**
 
-### 👨‍💻 Developed By
-Ganesh Yadav
+A browser application for drawing or uploading a single handwritten digit and running the original MNIST convolutional neural network. The original notebook and trained Keras model are preserved unchanged.
 
----
+## Features
 
-## 📌 Project Overview
+- Interactive mouse, pen or touch drawing canvas; clear and draw again
+- PNG/JPEG/WebP uploads, automatic polarity detection and aspect-ratio-preserving 28 × 28 preprocessing
+- Digit prediction, preview of the actual normalized model input and scores for all ten classes
+- Responsive workspace, input validation and model card
 
-This project recognizes handwritten digits from 0 to 9 using a Convolutional Neural Network (CNN).
+## Run locally
 
-The model is trained using the MNIST handwritten digit dataset and evaluated on unseen test images.
+Use Python 3.11 or 3.12. From the repository root:
+```bash
+python -m venv .venv
+```
+Activate: Windows PowerShell `.venv\Scripts\Activate.ps1`; Windows CMD `.venv\Scripts\activate.bat`; macOS/Linux `source .venv/bin/activate`.
 
----
+```bash
+python -m pip install -r requirements-app.txt
+python app.py
+```
+Open **http://127.0.0.1:8002**. The model runs locally, on CPU if no supported GPU is present. No API key needed.
 
-## 🎯 Objective
+## Model card
 
-The main objective of this project is to build a Deep Learning model capable of identifying handwritten digits accurately from image data.
+| Detail | Original project |
+|---|---|
+| Dataset | MNIST: 60,000 train / 10,000 test images |
+| Architecture | Conv2D ×2, MaxPooling ×2, Flatten, Dense(128), Dense(10) with softmax |
+| Input | (28,28,1), values 0–1 |
+| Historical accuracy | 99.16% |
+| Historical loss | 0.0298 |
 
----
+The original notebook also used its test set for validation. The reported MNIST result is not an independently measured accuracy for freehand web drawings. The original classifier recognizes **only digits 0–9**, not letters, words, multiple digits or arbitrary images. Scores are not guarantees.
 
-## 🛠️ Technologies Used
+## Project files
 
-- Python
-- TensorFlow
-- Keras
-- NumPy
-- Matplotlib
-- Scikit-learn
-- Google Colab
+- `app.py`: Flask app, original Keras inference, image preprocessing.
+- `templates/`, `static/`: drawing workspace, upload, score chart, responsive UI.
+- `handwritten_character_model.keras`: unchanged trained model.
+- `Handwritten_Character_Recognition.ipynb`: original training/evaluation notebook.
+- `requirements-app.txt`: dependencies pinned to TensorFlow 2.20.
+- `tests/test_app.py`: original-model inference smoke test, polarity and blank-image tests.
 
----
+Run tests:
+```bash
+python -m unittest discover -s tests -v
+```
 
-## 📊 Dataset
+Future work: collect real-world handwritten digits, test preprocessing on a held-out set, and train a separate alphabet model (e.g. EMNIST). No alphabet support is claimed for the current model.
 
-The project uses the **MNIST handwritten digit dataset**.
-
-The dataset contains:
-
-- 60,000 training images
-- 10,000 testing images
-- Image size: 28 × 28 pixels
-- 10 classes: digits 0–9
-- Grayscale images
-
----
-
-## 🧠 Model Architecture
-
-The Convolutional Neural Network consists of:
-
-1. Convolutional Layer – 32 filters
-2. Max Pooling Layer
-3. Convolutional Layer – 64 filters
-4. Max Pooling Layer
-5. Flatten Layer
-6. Dense Layer – 128 neurons
-7. Output Layer – 10 neurons with Softmax activation
-
----
-
-## ⚙️ Project Workflow
-
-1. Load the MNIST dataset
-2. Visualize handwritten digit images
-3. Normalize pixel values
-4. Reshape images for CNN input
-5. Build the CNN model
-6. Compile the model
-7. Train the model
-8. Evaluate model performance
-9. Predict handwritten digits
-10. Save the trained model
-
----
-
-## 📈 Model Performance
-
-| Metric | Result |
-|---|---:|
-| Test Accuracy | **99.16%** |
-| Test Loss | **0.0298** |
-| Training Epochs | **5** |
-
----
-
-## 💾 Saved Model
-
-The trained CNN model is saved as:
-
-`handwritten_character_model.keras`
-
----
-
-## 👨‍💻 Author
-
-**Ganesh Yadav**
-
-CodeAlpha Machine Learning Internship Project
+Original project: Ganesh Yadav | CodeAlpha Machine Learning Internship.
