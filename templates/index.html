@@ -1,0 +1,7 @@
+{% extends "layout.html" %}{% block input %}
+<div class="draw-wrap"><canvas class="drawing" id="drawing" width="320" height="320" aria-label="Draw a single digit here"></canvas></div>
+<p class="hint">Draw using mouse, touch or pen. Use thick strokes and leave a little margin.</p>
+<div class="button-row"><button class="primary" id="predict-drawing">Recognize drawing</button><button class="secondary" id="clear">Clear canvas</button></div>
+<p class="subhead">Or upload an image</p><label for="image" class="hint">PNG, JPEG or WebP · up to 5 MB</label><input id="image" type="file" accept="image/png,image/jpeg,image/webp">
+<button class="secondary" id="predict-upload" style="margin-top:10px;width:100%">Recognize uploaded image</button>
+{% endblock %}
