@@ -1,56 +1,39 @@
-# InkVision AI · Handwritten Digit Recognition
+# InkVision AI
+Handwritten digit recognition · Ganesh Yadav · CodeAlpha Machine Learning
 
-**Ganesh Yadav — CodeAlpha Machine Learning Internship**
+## Quick start
 
-A browser application for drawing or uploading a single handwritten digit and running the original MNIST convolutional neural network. The original notebook and trained Keras model are preserved unchanged.
+1. On Windows, right-click the ZIP and select **Extract All**.
+2. Open **START_HERE.html** in Edge or Chrome. The app includes the trained model and works offline without installing Python.
+3. Draw a single digit from 0 to 9, then click Recognize digit. You can also try the example buttons or upload a PNG, JPEG or WebP image.
 
-## Features
+**Telugu quick start**  
+ZIP extract chesi START_HERE.html open cheyyi. 0 nunchi 9 varaku oka digit draw chesi Recognize digit click cheyyi. Example kosam 2, 5, 7 buttons try cheyyi.
 
-- Interactive mouse, pen or touch drawing canvas; clear and draw again
-- PNG/JPEG/WebP uploads, automatic polarity detection and aspect-ratio-preserving 28 × 28 preprocessing
-- Digit prediction, preview of the actual normalized model input and scores for all ten classes
-- Responsive workspace, input validation and model card
+The classifier recognizes one digit at a time. Letters, words and multi-digit numbers are outside the model’s training.
 
-## Run locally
+## Files
 
-Use Python 3.11 or 3.12. From the repository root:
-```bash
+- **START_HERE.html** includes the interface and prediction code in one file. Inputs are processed in the browser. The optional GitHub link needs internet.
+- **python_app/** contains the original GitHub project, including the saved model, training notebook, Flask app, templates, dependency list and tests. Read its README for model limitations.
+- **browser_source/** contains the editable browser modules, styling, assets and font license. The browser edition uses the original model parameters. Browser preprocessing may produce slightly different scores from Python.
+- **build_offline.py** rebuilds START_HERE.html from browser_source with standard Python 3. Run it only after editing the browser files.
+
+The notebook uses MNIST. The complete training dataset is separate and may download when you rerun the notebook.
+
+## Optional Python app on Windows
+
+Use Python 3.11 or 3.12. Open Command Prompt in the extracted project folder. The first installation needs internet.
+
+```bat
+cd python_app
 python -m venv .venv
-```
-Activate: Windows PowerShell `.venv\Scripts\Activate.ps1`; Windows CMD `.venv\Scripts\activate.bat`; macOS/Linux `source .venv/bin/activate`.
-
-```bash
-python -m pip install -r requirements-app.txt
-python app.py
-```
-Open **http://127.0.0.1:8002**. The model runs locally, on CPU if no supported GPU is present. No API key needed.
-
-## Model card
-
-| Detail | Original project |
-|---|---|
-| Dataset | MNIST: 60,000 train / 10,000 test images |
-| Architecture | Conv2D ×2, MaxPooling ×2, Flatten, Dense(128), Dense(10) with softmax |
-| Input | (28,28,1), values 0–1 |
-| Historical accuracy | 99.16% |
-| Historical loss | 0.0298 |
-
-The original notebook also used its test set for validation. The reported MNIST result is not an independently measured accuracy for freehand web drawings. The original classifier recognizes **only digits 0–9**, not letters, words, multiple digits or arbitrary images. Scores are not guarantees.
-
-## Project files
-
-- `app.py`: Flask app, original Keras inference, image preprocessing.
-- `templates/`, `static/`: drawing workspace, upload, score chart, responsive UI.
-- `handwritten_character_model.keras`: unchanged trained model.
-- `Handwritten_Character_Recognition.ipynb`: original training/evaluation notebook.
-- `requirements-app.txt`: dependencies pinned to TensorFlow 2.20.
-- `tests/test_app.py`: original-model inference smoke test, polarity and blank-image tests.
-
-Run tests:
-```bash
-python -m unittest discover -s tests -v
+.venv\Scripts\python.exe -m pip install -r requirements-app.txt
+.venv\Scripts\python.exe app.py
 ```
 
-Future work: collect real-world handwritten digits, test preprocessing on a held-out set, and train a separate alphabet model (e.g. EMNIST). No alphabet support is claimed for the current model.
+Visit http://127.0.0.1:8002 in a browser. Press Ctrl+C in Command Prompt to stop the server.
 
-Original project: Ganesh Yadav | CodeAlpha Machine Learning Internship.
+To run the app tests from python_app, use `.venv\Scripts\python.exe -m unittest discover -s tests -v`.
+
+[GitHub source at the packaged revision](https://github.com/3110ganeshyadav/Handwritten-Character-Recognition/tree/6f3e5a3264d514d817e67e161635cd4f9ae5e9af)
