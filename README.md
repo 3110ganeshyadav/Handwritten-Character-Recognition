@@ -1,6 +1,13 @@
 # InkVision AI
 Handwritten digit recognition · Ganesh Yadav · CodeAlpha Machine Learning
 
+
+## Demo preview
+
+![InkVision AI recognizing a drawn digit seven](docs/demo.jpg)
+
+Download or clone this repository and open `START_HERE.html` locally to try the offline demo. The screenshot shows sample data, not a live production service.
+
 ## Quick start
 
 1. On Windows, right-click the ZIP and select **Extract All**.
